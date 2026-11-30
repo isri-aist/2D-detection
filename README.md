@@ -13,12 +13,15 @@ This repo allows the detection of targeted objects on a camera stream, in combin
 ## Installation
 
 - Tested with Ubuntu 22.04 / ROS 2 Humble
-- All required packages are listed in `environment.yaml`. We recommend using a conda virtual environment to install them using the following command:
-
+- All required packages are listed in `environment.yaml`. We recommend using a conda virtual environment to install them using the following command (option 1: on linux, with gpu and ros2 interfacing):
 ```bash
 conda env create -f environment.yaml
 ```
-- However, `tf_transformations` for ROS2 in python needs manual system install with:
+or (option 2: on windows, without gpu nor ros2):
+```bash
+conda env create -f environment-windows-cpu.yaml
+```
+- However, option 1's `tf_transformations` for ROS2 in python needs manual system install with:
 ```
 sudo apt install ros-<ros_distro>-tf-transformations
 ```
@@ -44,10 +47,11 @@ python generate_dataset.py
 2. Training
 
 Train using the yolo CLI from your `custom_dataset`. You can adjust the batch size depending on your GPU.
-
 ```bash
 yolo detect train data=data.yaml model=yolov8s.pt epochs=100 imgsz=640 batch=8
 ```
+Note: add `device=cpu` to the command line if not using a gpu.
+
 Copy the resulting network `yolov8/dataset/custom_dataset/runs/detect/train/weights/best.pt` into `yolov8/trained_models` to use it.
 
 3. Detection 
